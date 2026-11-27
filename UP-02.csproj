@@ -94,5 +94,12 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="db\" />
+    <Folder Include="docs\" />
+    <Folder Include="images\" />
+    <Folder Include="models\" />
+    <Folder Include="pages\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
