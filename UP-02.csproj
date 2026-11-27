@@ -35,8 +35,16 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>C:\Users\Nett\source\repos\SalonHyasha\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>C:\Users\Nett\source\repos\SalonHyasha\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -55,6 +63,48 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="BicyclesShopDb.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Categories.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Manufacturers.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="models\Core.cs" />
+    <Compile Include="Orders.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OrderStatuses.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PickUpPoints.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Products.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProductsOrders.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Providers.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Roles.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagrams.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UnitsOfMeasurement.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Users.cs">
+      <DependentUpon>BicyclesShopDb.tt</DependentUpon>
+    </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -62,6 +112,16 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BicyclesShopDb.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BicyclesShopDb.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BicyclesShopDb.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BicyclesShopDb.edmx</DependentUpon>
     </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -86,6 +146,14 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EntityDeploy Include="BicyclesShopDb.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>BicyclesShopDb.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="BicyclesShopDb.edmx.diagram">
+      <DependentUpon>BicyclesShopDb.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -98,8 +166,25 @@
     <Folder Include="db\" />
     <Folder Include="docs\" />
     <Folder Include="images\" />
-    <Folder Include="models\" />
     <Folder Include="pages\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="BicyclesShopDb.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>BicyclesShopDb.Context.cs</LastGenOutput>
+      <DependentUpon>BicyclesShopDb.edmx</DependentUpon>
+    </Content>
+    <Content Include="BicyclesShopDb.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>BicyclesShopDb.edmx</DependentUpon>
+      <LastGenOutput>BicyclesShopDb.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
