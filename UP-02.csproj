@@ -74,7 +74,7 @@
     <Compile Include="Manufacturers.cs">
       <DependentUpon>BicyclesShopDb.tt</DependentUpon>
     </Compile>
-    <Compile Include="models\Core.cs" />
+    <Compile Include="Models\Core.cs" />
     <Compile Include="Orders.cs">
       <DependentUpon>BicyclesShopDb.tt</DependentUpon>
     </Compile>
@@ -127,6 +127,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Resources\Styles.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -163,10 +167,12 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Converters\" />
     <Folder Include="db\" />
     <Folder Include="docs\" />
-    <Folder Include="images\" />
-    <Folder Include="pages\" />
+    <Folder Include="Helpers\" />
+    <Folder Include="Images\" />
+    <Folder Include="Pages\" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
