@@ -12,6 +12,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using UP_02.Pages;
+using UP_02.models;
 
 namespace UP_02
 {
@@ -23,6 +25,48 @@ namespace UP_02
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigate(new LoginPage());
+            UserNameTB.Text = Core.currentUser != null ? Core.currentUser.FIO : "Гость";
+        }
+
+        private void LoadButtons()
+        {
+            if (Core.currentUser != null)
+            {
+                if (Core.currentUser.RoleID == 0)
+                {
+                }
+                else if (Core.currentUser.RoleID == 1)
+                {
+
+                }
+                else
+                {
+
+                }
+            }
+            else
+            {
+
+            }
+        }
+
+        private void loginButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new LoginPage());
+        }
+
+        private void backButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainFrame.CanGoBack)
+            {
+                
+            }
+        }
+
+        private void catalogueButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new CataloguePage());
         }
     }
 }

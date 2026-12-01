@@ -19,8 +19,9 @@
             <TextBlock x:Name="UserNameTB" Text="{Binding Core.currentUser.FIO}"/>
             <TextBlock Text="Велосипедs" Style="{StaticResource HeaderBlock}"/>
             
-            <Button x:Name="loginButton" Content="Войти" ToolTip="Войти в аккаунт"/>
-            <Button x:Name="backButton" Content="Назад" ToolTip="Вернуться назад"/>
+            <Button x:Name="loginButton" Content="Войти" ToolTip="Войти в аккаунт" Click="loginButton_Click"/>
+            <Button x:Name="backButton" Content="Назад" ToolTip="Вернуться назад" Click="backButton_Click"/>
+            <Button x:Name="catalogueButton" Content="Каталог" ToolTip="Посмотреть каталог товаров" Click="catalogueButton_Click"/>
         </StackPanel>
     </Grid>
 </Window>
