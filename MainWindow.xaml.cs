@@ -51,22 +51,25 @@ namespace UP_02
             }
         }
 
-        private void loginButton_Click(object sender, RoutedEventArgs e)
-        {
-            MainFrame.Navigate(new LoginPage());
-        }
-
-        private void backButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (MainFrame.CanGoBack)
-            {
-                
-            }
-        }
-
         private void catalogueButton_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new CataloguePage());
+        }
+
+        private void logoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            var result = MessageBox.Show(
+                "Вы точно хотите выйти из аккаунта?",
+                "Подтверждение выхода",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question
+                );
+
+            if (result == MessageBoxResult.Yes)
+            {
+                Core.currentUser = null;
+                MainFrame.Navigate(new LoginPage());
+            }
         }
     }
 }

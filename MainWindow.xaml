@@ -8,20 +8,17 @@
         Title="Магазин велосипедов" Height="450" Width="800"
         Icon="/Resources/icon.ico">
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="3*"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-        <Frame x:Name="MainFrame" Grid.Column="0" NavigationUIVisibility="Hidden"/>
+        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden"/>
 
-        <StackPanel Grid.Column="1" Margin="10">
-            <TextBlock x:Name="UserNameTB" Text="{Binding Core.currentUser.FIO}"/>
-            <TextBlock Text="Велосипедs" Style="{StaticResource HeaderBlock}"/>
-            
-            <Button x:Name="loginButton" Content="Войти" ToolTip="Войти в аккаунт" Click="loginButton_Click"/>
-            <Button x:Name="backButton" Content="Назад" ToolTip="Вернуться назад" Click="backButton_Click"/>
-            <Button x:Name="catalogueButton" Content="Каталог" ToolTip="Посмотреть каталог товаров" Click="catalogueButton_Click"/>
-        </StackPanel>
+            <Button x:Name="logoutButton" Grid.Row="0" HorizontalAlignment="Left" Content="Выйти" ToolTip="Выйти из аккаунта" Click="logoutButton_Click"/>
+
+            <TextBlock Text="Велосипедs" Style="{StaticResource HeaderBlock}" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <TextBlock x:Name="UserNameTB" Text="{Binding Core.currentUser.FIO}" HorizontalAlignment="Right" Grid.Row="0"/>
     </Grid>
 </Window>
