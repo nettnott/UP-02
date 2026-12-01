@@ -67,6 +67,11 @@ namespace UP_02.Pages
 
             Core.currentUser = tmpUser;
 
+            MessageBox.Show(
+                    $"Добро пожаловать, {Core.currentUser.FIO}!",
+                    "Успешный вход"
+                );
+
             NavigationService.Navigate(new CataloguePage());
         }
     }

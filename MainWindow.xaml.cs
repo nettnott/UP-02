@@ -25,8 +25,26 @@ namespace UP_02
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigated += MainFrame_Navigated;
             MainFrame.Navigate(new LoginPage());
-            UserNameTB.Text = Core.currentUser != null ? Core.currentUser.FIO : "Гость";
+        }
+
+        private void MainFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            UpdateUserInfo();
+            LoadButtons();
+        }
+
+        private void UpdateUserInfo()
+        {
+            if (Core.currentUser != null)
+            {
+                UserNameTB.Text = Core.currentUser.FIO;
+            }
+            else
+            {
+                UserNameTB.Text = "Гость";
+            }
         }
 
         private void LoadButtons()

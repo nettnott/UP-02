@@ -19,6 +19,6 @@
 
             <TextBlock Text="Велосипедs" Style="{StaticResource HeaderBlock}" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-        <TextBlock x:Name="UserNameTB" Text="{Binding Core.currentUser.FIO}" HorizontalAlignment="Right" Grid.Row="0"/>
+        <TextBlock x:Name="UserNameTB" Text="{Binding Core.currentUser.FIO}" HorizontalAlignment="Right" Margin="10, 0" Grid.Row="0"/>
     </Grid>
 </Window>
