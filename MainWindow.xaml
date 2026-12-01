@@ -15,8 +15,12 @@
 
         <Frame x:Name="MainFrame" Grid.Column="0" NavigationUIVisibility="Hidden"/>
 
-        <StackPanel Grid.Column="1">
+        <StackPanel Grid.Column="1" Margin="10">
+            <TextBlock x:Name="UserNameTB" Text="{Binding Core.currentUser.FIO}"/>
+            <TextBlock Text="Велосипедs" Style="{StaticResource HeaderBlock}"/>
+            
             <Button x:Name="loginButton" Content="Войти" ToolTip="Войти в аккаунт"/>
+            <Button x:Name="backButton" Content="Назад" ToolTip="Вернуться назад"/>
         </StackPanel>
     </Grid>
 </Window>

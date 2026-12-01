@@ -10,6 +10,7 @@
         <Setter Property="Background" Value="{StaticResource AdditionBrush}"/>
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="Padding" Value="10, 5"/>
+        <Setter Property="Margin" Value="10, 5"/>
         <Setter Property="Height" Value="30"/>
         <Setter Property="Width" Value="150"/>
 
@@ -31,6 +32,7 @@
     <Style TargetType="TextBlock" x:Key="HeaderBlock">
         <Setter Property="FontSize" Value="22"/>
         <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
     </Style>
 
