@@ -75,6 +75,7 @@
       <DependentUpon>BicyclesShopDb.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Core.cs" />
+    <Compile Include="Models\ProductsPartial.cs" />
     <Compile Include="Orders.cs">
       <DependentUpon>BicyclesShopDb.tt</DependentUpon>
     </Compile>
