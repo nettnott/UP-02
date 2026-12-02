@@ -15,12 +15,36 @@
         </Grid.RowDefinitions>
 
         <StackPanel x:Name="controlPanel" Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-            <TextBox x:Name="searchTB"/>
-            <ComboBox x:Name="discountCB"/>
-            <ComboBox x:Name="sortCB"/>
+            <TextBox x:Name="searchTB" Width="200" Height="30" Margin="5" TextChanged="searchTB_TextChanged"/>
+            <ComboBox x:Name="discountCB" Width="180" Height="30" Margin="5" SelectionChanged="discountCB_SelectionChanged"/>
+            <ComboBox x:Name="sortCB" Width="150" Height="30" Margin="5" SelectionChanged="sortCB_SelectionChanged"/>
+            <ComboBox x:Name="sortDirectionCB" Width="120" Height="30" Margin="5" SelectionChanged="sortDirectionCB_SelectionChanged"/>
+
+            <Button x:Name="addProductButton" Content="Добавить товар" Click="addProductButton_Click" Visibility="Collapsed"/>
+            <Button x:Name="ordersButton" Content="Заказы" Click="ordersButton_Click" Visibility="Collapsed"/>
         </StackPanel>
 
-        <ListBox Grid.Row="1" x:Name="productsLB">
+        <ListBox Grid.Row="1" x:Name="productsLB" SelectionChanged="productsLB_SelectionChanged">
+            
+            <!-- Подсветка строк по скидке и наличию -->
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Style.Triggers>
+                        <!-- Скидка > 15% → фиолетовый фон + белый текст -->
+                        <DataTrigger Binding="{Binding Discount, Converter={StaticResource DiscountConverter}, ConverterParameter=15}" 
+                                     Value="True">
+                            <Setter Property="Background" Value="{StaticResource DiscountBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+                        </DataTrigger>
+                        <!-- Нет на складе → серый -->
+                        <DataTrigger Binding="{Binding Quantity}" Value="0">
+                            <Setter Property="Background" Value="LightGray"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            
             <!-- Шаблон размещения карточек в сетке -->
             <ListBox.ItemsPanel>
                 <ItemsPanelTemplate>
@@ -38,7 +62,7 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="100"/>
                             </Grid.ColumnDefinitions>
-                            <Image x:Name="imageIMG" Grid.Column="0"/>
+                            <Image x:Name="imageIMG" Grid.Column="0" Source="{Binding Image}" Width="200" Height="300"/>
                             <StackPanel Orientation="Vertical" Grid.Column="1" x:Name="infoSP">
                                 <TextBlock FontWeight="Bold" FontSize="14">
                                     <Run Text="{Binding Category}"/>
@@ -57,10 +81,13 @@
                                     <Run Text="Поставщик: "/>
                                     <Run Text="{Binding Providers.Name}"/>
                                 </TextBlock>
-                                <TextBlock>
-                                     <Run Text="Цена: "/>
-                                     <Run Text="{Binding Price}"/>
-                                </TextBlock>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Цена: "/>
+                                    <!-- Старая цена (перечёркнута красным) — видна только если есть скидка -->
+                                    <TextBlock Text="{Binding Price, StringFormat={}{0:F2} ₽}" Foreground="Red" TextDecorations="Strikethrough" Visibility="{Binding HasDiscount, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                    <!-- Новая цена (чёрная) — видна всегда -->
+                                    <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:F2} ₽}" Foreground="Black" Margin="5,0,0,0"/>
+                                </StackPanel>
                                 <TextBlock>
                                      <Run Text="Единица измерения: "/>
                                      <Run Text="{Binding UnitsOfMeasurement.Name}"/>

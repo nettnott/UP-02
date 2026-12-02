@@ -49,53 +49,10 @@ namespace UP_02
 
         private void LoadButtons()
         {
-            if (Core.CurrentUser != null)
+            if (Core.CurrentUser != null && Core.CurrentUser.RoleID == 1) //администратор
             {
-                if (Core.CurrentUser.RoleID == 1) //администратор
-                {
-                    MessageBox.Show(
-                        "Вы вошли как Администратор!",
-                        "Вход в аккаунт",
-                        MessageBoxButton.OK
-                        );
-                    ordersButton.Visibility = Visibility.Visible;
-                    productsButton.Visibility = Visibility.Visible;
-                }
-                else if (Core.CurrentUser.RoleID == 2) //менеджер
-                {
-                    MessageBox.Show(
-                        "Вы вошли как Менеджер!",
-                        "Вход в аккаунт",
-                        MessageBoxButton.OK
-                        );
-                }
-                else if (Core.CurrentUser.RoleID == 3) //авторизованный клиент
-                {
-                    MessageBox.Show(
-                        "Вы вошли как Авторизованный клиент!",
-                        "Вход в аккаунт",
-                        MessageBoxButton.OK
-                        );
-                }
-                else
-                {
-                    MessageBox.Show(
-                        "Такой роли не существует",
-                        "Ошибка",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Warning
-                        );
-                    MainFrame.Navigate(new LoginPage());
-                }
-            }
-            else //гость
-            {
-                MessageBox.Show(
-                    "Вы вошли как Гость!",
-                    "Вход в аккаунт",
-                    MessageBoxButton.OK
-                    );
-
+                ordersButton.Visibility = Visibility.Visible;
+                productsButton.Visibility = Visibility.Visible;
             }
         }
 

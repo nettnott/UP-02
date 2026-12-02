@@ -20,7 +20,7 @@ namespace UP_02.Pages
     /// </summary>
     public partial class AddEditProductPage : Page
     {
-        public AddEditProductPage()
+        public AddEditProductPage(Products p)
         {
             InitializeComponent();
         }
