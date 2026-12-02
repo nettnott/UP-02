@@ -13,6 +13,6 @@ namespace UP_02.models
     {
         public static bicyclesEntities Context = new bicyclesEntities();
 
-        public static Users currentUser = null;
+        public static Users CurrentUser = null;
     }
 }

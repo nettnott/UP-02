@@ -28,7 +28,7 @@ namespace UP_02.Pages
 
         private void enterAsGuestButton_Click(object sender, RoutedEventArgs e)
         {
-            Core.currentUser = null;
+            Core.CurrentUser = null;
             NavigationService.Navigate(new CataloguePage());
         }
 
@@ -51,10 +51,10 @@ namespace UP_02.Pages
             }
 
             //Поиск юзера в БД
-            var tmpUser = Core.Context.Users.FirstOrDefault(u => u.Login == login && u.Password == password);
+            var TmpUser = Core.Context.Users.FirstOrDefault(u => u.Login == login && u.Password == password);
 
             //Если не найден
-            if (tmpUser == null)
+            if (TmpUser == null)
             {
                 MessageBox.Show(
                     "Неверно введены данные",
@@ -65,10 +65,10 @@ namespace UP_02.Pages
                 return;
             }
 
-            Core.currentUser = tmpUser;
+            Core.CurrentUser = TmpUser;
 
             MessageBox.Show(
-                    $"Добро пожаловать, {Core.currentUser.FIO}!",
+                    $"Добро пожаловать, {Core.CurrentUser.FIO}!",
                     "Успешный вход"
                 );
 

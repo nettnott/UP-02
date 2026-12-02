@@ -12,13 +12,23 @@
             <RowDefinition Height="60"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
         <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden"/>
 
-            <Button x:Name="logoutButton" Grid.Row="0" HorizontalAlignment="Left" Content="Выйти" ToolTip="Выйти из аккаунта" Click="logoutButton_Click"/>
+        <Image Source="/Resources/icon.png" Height="30" Grid.Column="0" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0"/>
+        <TextBlock Text="Велосипедs" Style="{StaticResource HeaderBlock}" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-            <TextBlock Text="Велосипедs" Style="{StaticResource HeaderBlock}" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <TextBlock x:Name="UserNameTB" Text="{Binding Core.currentUser.FIO}" HorizontalAlignment="Right" Margin="10, 0" Grid.Row="0" Grid.ColumnSpan="2"/>
 
-        <TextBlock x:Name="UserNameTB" Text="{Binding Core.currentUser.FIO}" HorizontalAlignment="Right" Margin="10, 0" Grid.Row="0"/>
+        <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center">
+            <Button x:Name="logoutButton" Content="Выйти" ToolTip="Выйти из аккаунта" Click="logoutButton_Click"/>
+            <Button x:Name="catalogueButton" Content="Каталог" ToolTip="Просмотр каталога товаров" Click="catalogueButton_Click"/>
+            <Button x:Name="ordersButton" Content="Заказы" ToolTip="Просмотр и редактирование заказов" Click="ordersButton_Click" Visibility="Collapsed"/>
+            <Button x:Name="productsButton" Content="Товары" ToolTip="Просмотр и редактирование товаров" Click="productsButton_Click" Visibility="Collapsed"/>
+        </StackPanel>
     </Grid>
 </Window>

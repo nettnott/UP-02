@@ -37,9 +37,9 @@ namespace UP_02
 
         private void UpdateUserInfo()
         {
-            if (Core.currentUser != null)
+            if (Core.CurrentUser != null)
             {
-                UserNameTB.Text = Core.currentUser.FIO;
+                UserNameTB.Text = Core.CurrentUser.FIO;
             }
             else
             {
@@ -49,22 +49,52 @@ namespace UP_02
 
         private void LoadButtons()
         {
-            if (Core.currentUser != null)
+            if (Core.CurrentUser != null)
             {
-                if (Core.currentUser.RoleID == 0)
+                if (Core.CurrentUser.RoleID == 1) //администратор
                 {
+                    MessageBox.Show(
+                        "Вы вошли как Администратор!",
+                        "Вход в аккаунт",
+                        MessageBoxButton.OK
+                        );
+                    ordersButton.Visibility = Visibility.Visible;
+                    productsButton.Visibility = Visibility.Visible;
                 }
-                else if (Core.currentUser.RoleID == 1)
+                else if (Core.CurrentUser.RoleID == 2) //менеджер
                 {
-
+                    MessageBox.Show(
+                        "Вы вошли как Менеджер!",
+                        "Вход в аккаунт",
+                        MessageBoxButton.OK
+                        );
+                }
+                else if (Core.CurrentUser.RoleID == 3) //авторизованный клиент
+                {
+                    MessageBox.Show(
+                        "Вы вошли как Авторизованный клиент!",
+                        "Вход в аккаунт",
+                        MessageBoxButton.OK
+                        );
                 }
                 else
                 {
-
+                    MessageBox.Show(
+                        "Такой роли не существует",
+                        "Ошибка",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning
+                        );
+                    MainFrame.Navigate(new LoginPage());
                 }
             }
-            else
+            else //гость
             {
+                MessageBox.Show(
+                    "Вы вошли как Гость!",
+                    "Вход в аккаунт",
+                    MessageBoxButton.OK
+                    );
 
             }
         }
@@ -77,7 +107,7 @@ namespace UP_02
         private void logoutButton_Click(object sender, RoutedEventArgs e)
         {
             var result = MessageBox.Show(
-                "Вы точно хотите выйти из аккаунта?",
+                "Вы точно хотите выйти из аккаунта и вернуться на страницу входа?",
                 "Подтверждение выхода",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question
@@ -85,9 +115,19 @@ namespace UP_02
 
             if (result == MessageBoxResult.Yes)
             {
-                Core.currentUser = null;
+                Core.CurrentUser = null;
                 MainFrame.Navigate(new LoginPage());
             }
+        }
+
+        private void ordersButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new )
+        }
+
+        private void productsButton_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
