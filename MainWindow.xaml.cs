@@ -122,12 +122,12 @@ namespace UP_02
 
         private void ordersButton_Click(object sender, RoutedEventArgs e)
         {
-            MainFrame.Navigate(new )
+            MainFrame.Navigate(new OrdersPage());
         }
 
         private void productsButton_Click(object sender, RoutedEventArgs e)
         {
-
+            MainFrame.Navigate(new ProductsPage());
         }
     }
 }

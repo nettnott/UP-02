@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using UP_02.models;
 
 namespace UP_02.Pages
 {
@@ -23,6 +24,30 @@ namespace UP_02.Pages
         public CataloguePage()
         {
             InitializeComponent();
+            ShowSearch();
+        }
+
+        private void ShowSearch()
+        {
+            if (Core.CurrentUser != null)
+            {
+                if (Core.CurrentUser.RoleID == 1) //администратор
+                {
+                    controlPanel.Visibility = Visibility.Visible;
+                }
+                else if (Core.CurrentUser.RoleID == 2) //менеджер
+                {
+                    controlPanel.Visibility = Visibility.Visible;
+                }
+                else //авторизованный клиент
+                {
+                    controlPanel.Visibility = Visibility.Collapsed;
+                }
+            }
+            else //гость
+            {
+                controlPanel.Visibility = Visibility.Collapsed;
+            }
         }
     }
 }
