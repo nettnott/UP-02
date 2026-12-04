@@ -72,6 +72,7 @@ namespace UP_02.Pages
             try
             {
                 _allProducts = Core.Context.Products
+                    .Include("Categories")
                     .Include("Manufacturers")
                     .Include("Providers")
                     .Include("UnitsOfMeasurement")

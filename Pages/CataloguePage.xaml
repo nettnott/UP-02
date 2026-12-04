@@ -29,7 +29,7 @@
             <!-- Подсветка строк по скидке и наличию -->
             <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
-                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
                     <Style.Triggers>
                         <!-- Скидка > 15% → фиолетовый фон + белый текст -->
                         <DataTrigger Binding="{Binding Discount, Converter={StaticResource DiscountConverter}, ConverterParameter=15}" 
@@ -44,32 +44,25 @@
                     </Style.Triggers>
                 </Style>
             </ListBox.ItemContainerStyle>
-            
-            <!-- Шаблон размещения карточек в сетке -->
-            <ListBox.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <WrapPanel/>
-                </ItemsPanelTemplate>
-            </ListBox.ItemsPanel>
 
             <!-- Шаблон одной карточки товара -->
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderBrush="Black" BorderThickness="1" Padding="10" Margin="5">
+                    <Border BorderBrush="Black" BorderThickness="1" Padding="10" Margin="5" Width="1050" Height="200">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="210"/>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="100"/>
                             </Grid.ColumnDefinitions>
-                            <Image x:Name="imageIMG" Grid.Column="0" Source="{Binding Image}" Width="200" Height="300"/>
+                            <Image x:Name="imageIMG" Grid.Column="0" Source="{Binding Image}" Width="200" Height="300" Stretch="Uniform"/>
                             <StackPanel Orientation="Vertical" Grid.Column="1" x:Name="infoSP">
                                 <TextBlock FontWeight="Bold" FontSize="14">
-                                    <Run Text="{Binding Category}"/>
+                                    <Run Text="{Binding Categories.Name}"/>
                                     <Run Text=" | "/>
                                     <Run Text="{Binding Name}"/>
                                 </TextBlock>
-                                <TextBlock TextWrapping="Wrap">
+                                <TextBlock TextWrapping="Wrap" >
                                     <Run Text="Описание товара: "/>
                                     <Run Text="{Binding Description}"/>
                                 </TextBlock>
@@ -94,7 +87,7 @@
                                 </TextBlock>
                                 <TextBlock>
                                      <Run Text="Количество на складе: "/>
-                                     <Run Text="{Binding Quantity}"/>
+                                     <Run Text="{Binding QuantityInStock}"/>
                                 </TextBlock>
                             </StackPanel>
                             <TextBlock Grid.Column="2" x:Name="discountTB" Text="{Binding Discount, StringFormat={}{0}%}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
