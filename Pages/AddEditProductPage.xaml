@@ -8,7 +8,96 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="AddEditProductPage">
 
-    <Grid>
-        
-    </Grid>
+    <!-- ScrollViewer: если на маленьком экране не влезет — появится прокрутка -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="10">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <!-- Левая колонка: поля -->
+                <ColumnDefinition Width="*"/>
+                <!-- Правая колонка: фото и кнопки -->
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+
+                <!-- Наименование -->
+                <StackPanel Margin="0,2">
+                    <TextBlock Text="Наименование" FontWeight="Bold"/>
+                    <TextBox x:Name="TBName" ToolTip="Наименование товара" Text="{Binding Name}"/>
+                </StackPanel>
+
+                <!-- Описание -->
+                <StackPanel Margin="0,2">
+                    <TextBlock Text="Описание" FontWeight="Bold"/>
+                    <TextBox x:Name="TBDescription" Height="45" ToolTip="Описание товара" Text="{Binding Description}" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+
+                <!-- Цена и Скидка — в одну строку -->
+                <Grid Margin="0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Цена (₽)" FontWeight="Bold"/>
+                        <TextBox x:Name="TBPrice" ToolTip="Цена товара" Text="{Binding Price}" PreviewTextInput="TBPrice_PreviewTextInput"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Скидка (%)" FontWeight="Bold"/>
+                        <TextBox x:Name="TBDiscount" ToolTip="Скидка в процентах" Text="{Binding Discount}" PreviewTextInput="TBDiscount_PreviewTextInput"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Количество -->
+                <StackPanel Margin="0,2">
+                    <TextBlock Text="Количество на складе" FontWeight="Bold"/>
+                    <TextBox x:Name="TBQuantity" Height="25" ToolTip="Количество на складе" Text="{Binding QuantityInStock}" PreviewTextInput="TBQuantity_PreviewTextInput"/>
+                </StackPanel>
+
+                <!-- Категория -->
+                <StackPanel Margin="0,2">
+                    <TextBlock Text="Категория" FontWeight="Bold"/>
+                    <ComboBox x:Name="CBCategory" Height="25" SelectedValuePath="ID" ToolTip="Категория товара" SelectedValue="{Binding CategoryID}"/>
+                </StackPanel>
+
+                <!-- Производитель -->
+                <StackPanel Margin="0,2">
+                    <TextBlock Text="Производитель" FontWeight="Bold"/>
+                    <ComboBox x:Name="CBManufacturer" SelectedValuePath="ID" ToolTip="Производитель товара" SelectedValue="{Binding ManufacturerID}"/>
+                </StackPanel>
+
+                <!-- Поставщик -->
+                <StackPanel Margin="0,2">
+                    <TextBlock Text="Поставщик" FontWeight="Bold"/>
+                    <ComboBox x:Name="CBProvider" SelectedValuePath="ID" ToolTip="Поставщик товара" SelectedValue="{Binding ProviderID}"/>
+                </StackPanel>
+
+                <!-- Единица измерения -->
+                <StackPanel Margin="0,2">
+                    <TextBlock Text="Единица измерения" FontWeight="Bold"/>
+                    <ComboBox x:Name="CBUnit" SelectedValuePath="ID" ToolTip="Единица измерения" SelectedValue="{Binding UnitID}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- ═══════════ ПРАВАЯ КОЛОНКА: ФОТО И КНОПКИ ═══════════ -->
+            <StackPanel Grid.Column="1" Margin="20,0,0,0" HorizontalAlignment="Center">
+
+                <!-- Фото товара -->
+                <TextBlock Text="Фото товара" FontWeight="Bold" Margin="0,0,0,5"/>
+                <Border BorderBrush="Gray" BorderThickness="1" Width="210" Height="140" Margin="0,0,0,10">
+                    <Image x:Name="IMGProduct" Stretch="Uniform" Source="{Binding Image}"/>
+                </Border>
+
+                <!-- Кнопки фото -->
+                <Button Content="Загрузить фото" Click="ButtonLoadPhoto_Click" Margin="0,0,0,5"/>
+                <Button Content="Удалить фото" Click="ButtonDeletePhoto_Click"/>
+
+                <!-- Кнопки действий -->
+                <Button x:Name="ButtonSave" Content="Сохранить" Margin="30,0,0,5" ToolTip="Сохранить" Click="ButtonSave_Click"/>
+                <Button x:Name="ButtonDelete" Content="Удалить товар" Margin="0,0,0,5" ToolTip="Удалить товар" Click="ButtonDelete_Click" Visibility="Collapsed"/>
+                <Button x:Name="ButtonBack" Content="Назад" ToolTip="Назад" Click="ButtonBack_Click"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
 </Page>

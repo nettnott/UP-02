@@ -73,6 +73,7 @@
     </Compile>
     <Compile Include="Converters\BoolToVisibilityConverter.cs" />
     <Compile Include="Converters\DiscountToBooleanConverter.cs" />
+    <Compile Include="Helpers\ItemNumberHelper.cs" />
     <Compile Include="Manufacturers.cs">
       <DependentUpon>BicyclesShopDb.tt</DependentUpon>
     </Compile>
@@ -214,7 +215,6 @@
   <ItemGroup>
     <Folder Include="db\" />
     <Folder Include="docs\" />
-    <Folder Include="Helpers\" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
